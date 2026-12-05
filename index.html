@@ -73,31 +73,8 @@ mic.addEventListener("click", startListening);
 $("ask").addEventListener("click", async () => {
   const text = question.value.trim();
   if(!text){ status("Please speak or type a question first."); return;}
-      if(WORKER_URL.includes("PASTE_YOUR")){
-  const msg = text.toLowerCase();
-  let reply = "I'm Biya AI. Please ask me something else.";
-
-  if(msg.includes("hello") || msg.includes("hi")){
-    reply = "Hello! Welcome to Biya AI.";
-  } else if(msg.includes("how are you")){
-    reply = "I'm doing great! How can I help you?";
-  } else if(msg.includes("your name")){
-    reply = "My name is Biya AI.";
-  } } else if(msg.includes("what is artificial intelligence")){
-  reply = "Artificial intelligence is technology that helps computers learn, understand, and solve problems.";
-} else if(msg.includes("tell me a joke")){
-  reply = "Why did the computer go to the doctor? Because it had a virus!";else if(msg.includes("thank")){
-    reply = "You're welcome!";
-  } } else if(msg.includes("who created you")){
-  reply = "I was created as Biya AI, your voice assistant project.";else if(msg.includes("what can you do")){
-    reply = "I can chat with you and speak my answers.";
-  }
-
-  answer.textContent = reply;
-  status("Ready.");
-  return;
-      }     
-if(WORKER_URL.includes("PASTE_YOUR")){
+      
+  if(WORKER_URL.includes("PASTE_YOUR")){
   const msg = text.toLowerCase();
   let reply = "I'm Biya AI. Please ask me something else.";
 
@@ -123,7 +100,6 @@ if(WORKER_URL.includes("PASTE_YOUR")){
   status("Ready.");
   return;
 }
-  
   $("ask").disabled = true; status("Biya is thinking…"); answer.textContent = "";
   try{
     const res = await fetch(WORKER_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text})});
