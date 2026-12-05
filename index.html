@@ -83,9 +83,13 @@ $("ask").addEventListener("click", async () => {
     reply = "I'm doing great! How can I help you?";
   } else if(msg.includes("your name")){
     reply = "My name is Biya AI.";
-  } else if(msg.includes("thank")){
+  } } else if(msg.includes("what is artificial intelligence")){
+  reply = "Artificial intelligence is technology that helps computers learn, understand, and solve problems.";
+} else if(msg.includes("tell me a joke")){
+  reply = "Why did the computer go to the doctor? Because it had a virus!";else if(msg.includes("thank")){
     reply = "You're welcome!";
-  } else if(msg.includes("what can you do")){
+  } } else if(msg.includes("who created you")){
+  reply = "I was created as Biya AI, your voice assistant project.";else if(msg.includes("what can you do")){
     reply = "I can chat with you and speak my answers.";
   }
 
