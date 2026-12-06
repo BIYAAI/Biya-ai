@@ -1,102 +1,381 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101225">
   <meta name="description" content="Biya AI voice assistant">
   <link rel="manifest" href="manifest.json">
   <title>Biya AI</title>
+
   <style>
-    :root{color-scheme:dark;--bg:#101225;--panel:#191d36;--purple:#9274ff;--text:#f7f7ff;--muted:#a8abc4}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#29234c 0,#101225 42%);color:var(--text);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
-    main{max-width:620px;margin:auto;padding:22px 16px 36px;min-height:100vh;display:flex;flex-direction:column}
-    header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 28px}
-    .brand{font-size:23px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--purple)}
-    .tag{font-size:12px;color:var(--muted);border:1px solid #393858;padding:6px 10px;border-radius:20px}
-    .intro{text-align:center;margin:18px 0 22px}.intro h1{font-size:28px;margin:0 0 8px}.intro p{color:var(--muted);margin:0}
-    .orb-wrap{display:flex;justify-content:center;margin:22px 0}
-    #mic{width:148px;height:148px;border:0;border-radius:50%;color:white;font-size:43px;background:radial-gradient(circle at 35% 30%,#b5a4ff,#7956ec 55%,#5036b9);box-shadow:0 0 0 12px #9274ff18,0 12px 45px #7456e966;cursor:pointer}
-    #mic:disabled{opacity:.55}#mic.listening{animation:pulse 1.2s infinite}
-    @keyframes pulse{50%{box-shadow:0 0 0 22px #9274ff12,0 12px 50px #7456e9aa}}
-    #status{text-align:center;color:var(--muted);font-size:14px;min-height:22px}
-    .panel{background:#191d36dd;border:1px solid #343653;border-radius:20px;padding:16px;margin:14px 0}
-    label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-    textarea{width:100%;min-height:76px;resize:vertical;border:1px solid #3b3e60;border-radius:13px;background:#11152a;color:var(--text);padding:12px;font:inherit;outline:none}
-    .actions{display:flex;gap:9px;margin-top:10px}.btn{border:0;border-radius:12px;padding:12px 15px;font:600 14px system-ui;cursor:pointer}
-    .primary{background:var(--purple);color:white;flex:1}.secondary{background:#2a2e4d;color:#fff}
-    #answer{white-space:pre-wrap;line-height:1.55;min-height:48px}.small{font-size:12px;color:var(--muted);line-height:1.45}
-    footer{margin-top:auto;padding-top:20px;text-align:center}
-    .hidden{display:none}
+    :root {
+      color-scheme: dark;
+      --bg: #101225;
+      --panel: #191d36;
+      --purple: #9274ff;
+      --text: #f7f7ff;
+      --muted: #a8abc4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #29234c, #101225 65%);
+      color: var(--text);
+      font: 16px system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    main {
+      max-width: 620px;
+      margin: auto;
+      padding: 22px 16px 36px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .brand span { color: var(--purple); }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid #393858;
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .intro h1 { font-size: 28px; }
+
+    .intro p { color: var(--muted); }
+
+    .orb-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    #mic {
+      width: 145px;
+      height: 145px;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      font-size: 45px;
+      background: radial-gradient(circle at 35% 30%, #b5a4ff, #7956ec 60%, #5036b9);
+      box-shadow: 0 0 0 12px #9274ff18, 0 12px 45px #7456e966;
+      cursor: pointer;
+    }
+
+    #mic.listening {
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { box-shadow: 0 0 0 22px #9274ff12, 0 12px 50px #7456e9aa; }
+    }
+
+    #status {
+      text-align: center;
+      color: var(--muted);
+      min-height: 25px;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #191d36dd;
+      border: 1px solid #343653;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 85px;
+      border: 1px solid #3b3e60;
+      border-radius: 13px;
+      background: #11152a;
+      color: white;
+      padding: 12px;
+      font: inherit;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--purple);
+      color: white;
+      flex: 1;
+    }
+
+    .secondary {
+      background: #2a2e4d;
+      color: white;
+    }
+
+    #answer {
+      white-space: pre-wrap;
+      line-height: 1.6;
+      min-height: 50px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+    }
   </style>
 </head>
+
 <body>
 <main>
-  <header><div class="brand">BIYA <span>AI</span></div><div class="tag">VOICE ASSISTANT · BETA</div></header>
-  <section class="intro"><h1>Speak. Ask. Discover.</h1><p>Your English-speaking AI assistant.</p></section>
-  <div class="orb-wrap"><button id="mic" aria-label="Start voice input">🎙</button></div>
-  <div id="status" role="status">Tap the microphone and ask a question.</div>
-  <section class="panel">
-    <label for="question">Your question</label>
-    <textarea id="question" maxlength="1000" placeholder="Or type a question here..."></textarea>
-    <div class="actions"><button class="btn primary" id="ask">Ask Biya</button><button class="btn secondary" id="clear">Clear</button></div>
-  </section>
-  <section class="panel">
-    <label>Biya's answer</label>
-    <div id="answer">Your answer will appear here.</div>
-    <div class="actions"><button class="btn secondary" id="speak">🔊 Read aloud</button><button class="btn secondary" id="stop">Stop</button></div>
-  </section>
-  <p class="small">Biya AI is an early prototype. AI answers can be wrong. Don't enter passwords, private information, or sensitive personal details.</p>
-  <footer class="small">Made with care · Biya AI</footer>
-</main>
-<script>
-https://biya-ai-backend.biyabirundha12.workers.dev/
-const $ = id => document.getElementById(id);
-const mic = $("mic"), statusEl = $("status"), question = $("question"), answer = $("answer");
-let recognition = null;
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-function status(message){ statusEl.textContent = message; }
-function startListening(){
-  if(!SpeechRecognition){ status("Voice input isn't supported in this browser. Please type your question."); return; }
+  <header>
+    <div class="brand">BIYA <span>AI</span></div>
+    <div class="tag">VOICE ASSISTANT · BETA</div>
+  </header>
+
+  <section class="intro">
+    <h1>Speak. Ask. Discover.</h1>
+    <p>Your English-speaking AI assistant.</p>
+  </section>
+
+  <div class="orb-wrap">
+    <button id="mic" aria-label="Start voice input">🎙</button>
+  </div>
+
+  <div id="status" role="status">
+    Tap the microphone and ask a question.
+  </div>
+
+  <section class="panel">
+    <label for="question">YOUR QUESTION</label>
+    <textarea id="question" maxlength="1000"
+      placeholder="Or type a question here..."></textarea>
+
+    <div class="actions">
+      <button class="btn primary" id="ask">Ask Biya</button>
+      <button class="btn secondary" id="clear">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label>BIYA'S ANSWER</label>
+    <div id="answer">Your answer will appear here.</div>
+
+    <div class="actions">
+      <button class="btn secondary" id="speak">🔊 Read aloud</button>
+      <button class="btn secondary" id="stop">Stop</button>
+    </div>
+  </section>
+
+  <p class="small">
+    Biya AI is an early prototype. AI answers can be wrong.
+    Don't enter passwords or private information.
+  </p>
+
+  <footer class="small">Made with care · Biya AI</footer>
+
+</main>
+
+<script>
+
+// 1. CLOUDFLARE WORKER CONNECTION
+const WORKER_URL = "https://biya-ai-backend.biyabirundha12.workers.dev/";
+
+// 2. PAGE ELEMENTS
+const $ = id => document.getElementById(id);
+
+const mic = $("mic");
+const statusEl = $("status");
+const question = $("question");
+const answer = $("answer");
+
+function status(message) {
+  statusEl.textContent = message;
+}
+
+// 3. VOICE RECOGNITION
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+
+function startListening() {
+
+  if (!SpeechRecognition) {
+    status("Voice input is unavailable. Please type your question.");
+    return;
+  }
+
   recognition = new SpeechRecognition();
   recognition.lang = "en-US";
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
-  recognition.onstart = () => { mic.classList.add("listening"); status("Listening… speak now."); };
-  recognition.onresult = event => { question.value = event.results[0][0].transcript; status("I heard you. Tap Ask Biya."); };
-  recognition.onerror = event => status("Microphone issue: " + event.error + ". You can type instead.");
-  recognition.onend = () => mic.classList.remove("listening");
-  try { recognition.start(); } catch(e) { status("Please wait a moment and try again."); }
+
+  recognition.onstart = () => {
+    mic.classList.add("listening");
+    status("Listening... speak now.");
+  };
+
+  recognition.onresult = event => {
+    question.value = event.results[0][0].transcript;
+    status("I heard you. Tap Ask Biya.");
+  };
+
+  recognition.onerror = event => {
+    status("Microphone issue: " + event.error);
+  };
+
+  recognition.onend = () => {
+    mic.classList.remove("listening");
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    status("Please wait and try again.");
+  }
 }
+
 mic.addEventListener("click", startListening);
+
+// 4. ASK BIYA AI
 $("ask").addEventListener("click", async () => {
+
   const text = question.value.trim();
-  if(!text){ status("Please speak or type a question first."); return;}
-      
-  
-  $("ask").disabled = true; status("Biya is thinking…"); answer.textContent = "";
-  try{
-    const res = await fetch(WORKER_URL, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:text})});
-    const data = await res.json();
-    if(!res.ok) throw new Error(data.error || "The AI service could not answer.");
-    answer.textContent = data.answer || "I couldn't create an answer.";
+
+  if (!text) {
+    status("Please type or speak a question first.");
+    return;
+  }
+
+  $("ask").disabled = true;
+  status("Biya is thinking...");
+  answer.textContent = "";
+
+  try {
+
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: text
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI service error.");
+    }
+
+    answer.textContent = data.answer || "No answer received.";
     status("Ready.");
-  }catch(err){ answer.textContent = "I couldn't connect just now. Check your internet connection and try again."; status(err.message); }
-  finally{$("ask").disabled = false;}
+
+  } catch (error) {
+
+    answer.textContent =
+      "I couldn't connect. Please check your internet and try again.";
+
+    status(error.message);
+
+  } finally {
+    $("ask").disabled = false;
+  }
+
 });
+
+// 5. READ ANSWER ALOUD
 $("speak").addEventListener("click", () => {
-  if(!("speechSynthesis" in window)){status("Text-to-speech isn't available in this browser.");return;}
+
+  if (!("speechSynthesis" in window)) {
+    status("Read aloud is not supported in this browser.");
+    return;
+  }
+
   speechSynthesis.cancel();
+
   const utterance = new SpeechSynthesisUtterance(answer.textContent);
-  utterance.lang = "en-US"; speechSynthesis.speak(utterance);
+  utterance.lang = "en-US";
+
+  speechSynthesis.speak(utterance);
 });
-$("stop").addEventListener("click", () => { if("speechSynthesis" in window) speechSynthesis.cancel(); status("Speech stopped."); });
-$("clear").addEventListener("click", () => { question.value=""; answer.textContent="Your answer will appear here."; status("Ready for your next question."); if("speechSynthesis" in window) speechSynthesis.cancel(); });
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+// 6. STOP SPEAKING
+$("stop").addEventListener("click", () => {
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  status("Speech stopped.");
+});
+
+// 7. CLEAR
+$("clear").addEventListener("click", () => {
+
+  question.value = "";
+  answer.textContent = "Your answer will appear here.";
+  status("Ready for your next question.");
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+});
+
+// 8. SERVICE WORKER
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
 }
+
 </script>
-  
 </body>
 </html>
