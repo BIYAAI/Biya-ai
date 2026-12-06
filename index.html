@@ -379,5 +379,14 @@ if ("serviceWorker" in navigator) {
 }
 
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Biya AI ready to install!"))
+      .catch((error) => console.error("Service Worker error:", error));
+  });
+}
+  </script>
 </body>
 </html>
